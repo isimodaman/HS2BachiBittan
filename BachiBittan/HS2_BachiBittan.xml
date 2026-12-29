@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  画面とログの警告に出す文字の訳。DLL と同じ場所に、同じ名前で置く。
+  target は日本語の原文(ソースと一字一句同じ)、value がその訳。{0} などは数字が入る場所。
+  無い見出しは日本語のまま出る(ログに警告が出る)。
+-->
+<HS2_BachiBittan>
+
+  <localize language="English">
+
+    <!-- 「Mods」タブのボタン -->
+    <replace target="バチビッタン" value="BachiBittan" />
+
+    <!-- 操作パネル -->
+    <replace target="編集対象:" value="Editing:" />
+    <replace target="枠" value="Slot" />
+    <replace target="(空)" value="(empty)" />
+    <replace target="位置" value="Position" />
+    <replace target="回転" value="Rotation" />
+    <replace target="拡縮" value="Scale" />
+    <replace target="X 横" value="X Side" />
+    <replace target="Y 上" value="Y Up" />
+    <replace target="Z 法線" value="Z Normal" />
+    <replace target="全座標を初期化" value="Reset all values" />
+    <replace target="バニラの調整値を取り込む" value="Import vanilla values" />
+    <replace target="表示モード" value="Display mode" />
+    <replace target="全着" value="Dressed" />
+    <replace target="全半脱" value="Half-off" />
+    <replace target="下着" value="Underwear" />
+    <replace target="全裸" value="Nude" />
+    <replace target="21枠以降は対象外" value="Slot 21 and up not supported" />
+    <replace target="面が未設定" value="No surface set" />
+    <replace target="カードに保存されない" value="Will not be saved to the card" />
+    <replace target="追従を止めている" value="Following is off" />
+    <replace target="追従できていない" value="Not following" />
+    <replace target="面が見つからない" value="Surface not found" />
+    <replace target="着衣用の面が未設定" value="No dressed surface set" />
+    <replace target="半脱用の面が未設定" value="No half-off surface set" />
+    <replace target="面が隠れている" value="Surface is hidden" />
+    <replace target="(非表示)" value=" (accessory hidden)" />
+    <replace target="単一ポリゴン" value="Single polygon" />
+    <replace target="3点指定" value="Three points" />
+    <replace target="親にする面を設定" value="Pick parent surface" />
+    <replace target="中止" value="Cancel" />
+    <replace target="中止 (頂点 {0}/3)" value="Cancel (vertex {0}/3)" />
+    <replace target="1点戻す" value="Undo last point" />
+    <replace target="解除" value="Clear" />
+    <replace target="掴んでいる面を光らせる" value="Highlight the current surface" />
+    <replace target="面の軸を描く(X赤 Y緑 Z青)" value="Draw surface axes (X red, Y green, Z blue)" />
+    <replace target="面が非表示ならアクセも隠す" value="Hide accessory with its surface" />
+    <replace target="法線を裏返す" value="Flip normal" />
+    <replace target="追従を有効にする" value="Follow surfaces" />
+
+    <!-- 面の選択中、カーソルの横に出る説明 -->
+    <replace target="頂点 {0}, {1}, {2}" value="Vertices {0}, {1}, {2}" />
+    <replace target="一辺 {0:F1}mm / 距離 {1:F2}m" value="Edge {0:F1} mm / Distance {1:F2} m" />
+    <replace target="部位" value="Clothing #" />
+    <replace target="素体" value="Body" />
+    <replace target="頭部" value="Head" />
+    <replace target="髪(後ろ)" value="Hair (back)" />
+    <replace target="髪(前)" value="Hair (front)" />
+    <replace target="髪(横)" value="Hair (side)" />
+    <replace target="髪(オプション)" value="Hair (extension)" />
+    <replace target="髪" value="Hair #" />
+
+    <!-- Config の見出し -->
+    <replace target="全般" value="General" />
+    <replace target="面の選択" value="Picking" />
+    <replace target="表示" value="Display" />
+    <replace target="パネル" value="Panel" />
+    <replace target="診断" value="Diagnostics" />
+
+    <!-- Config の項目名 -->
+    <replace target="Language / 言語" value="Language / 言語" />
+    <replace target="有効" value="Follow surfaces" />
+    <replace target="面を選ぶ" value="Pick a surface" />
+    <replace target="3点指定にする" value="Use three points" />
+    <replace target="頂点のヒット判定の直径(px)" value="Vertex target diameter (px)" />
+    <replace target="面の軸を描く" value="Draw surface axes" />
+    <replace target="ハイライトを画面に描く" value="Draw highlight on screen" />
+    <replace target="BakeMeshと突き合わせる" value="Compare with BakeMesh" />
+    <replace target="レンダラ一覧をログに出す" value="Log renderer list" />
+    <replace target="詳しいログの間隔(秒)" value="Detailed log interval (s)" />
+
+    <!-- Config の説明 -->
+    <replace target="Auto = Japanese on a Japanese OS, otherwise English / Auto は OS が日本語なら日本語、それ以外は英語" value="Auto = Japanese on a Japanese OS, otherwise English / Auto は OS が日本語なら日本語、それ以外は英語" />
+    <replace target="アクセを面に追従させる。切ると追従をやめ、アクセをバニラの位置へ戻す。" value="Attach accessories to their surfaces. Turn this off to stop following and return the accessories to their vanilla positions." />
+    <replace target="基準面が表示されていない間、アクセも隠す(脱いだときなど)。服や髪型を替えて、基準面そのものが無くなったときも隠す。切ると、基準面が無いアクセはバニラの位置に出る。" value="Hide the accessory while its surface is not displayed (for example, when the garment is taken off), and when the surface no longer exists because the clothes or hairstyle were changed. When this is off, an accessory without its surface appears at its vanilla position." />
+    <replace target="アクセが面の裏側を向いてしまうときに入れる。" value="Turn this on if the accessory faces the wrong side of the surface." />
+    <replace target="入れると、キャラメイクでカーソルの下の面が光り、クリックした面が基準面になる。決まると自動で切れる。選んでいる間は、クリックしてもカメラは動かない。" value="While this is on, the surface under the cursor lights up in the character maker, and a click makes it the parent surface. It turns off by itself once a surface is picked. Clicks do not move the camera while picking." />
+    <replace target="基準面の選び方。切ると単一ポリゴン(1クリック)、入れると3点指定(3クリックで、離れた3つの頂点を選ぶ)。面が細かい・曲がりが強い・アクセが面に比べて大きいときは、3点指定が向く。いつでも選び直せる。" value="How the parent surface is picked. Off: a single polygon (one click). On: three separate vertices (three clicks). Use three points when the polygons are small, the area is strongly curved, or the accessory is large compared with a polygon. You can pick again at any time." />
+    <replace target="3点指定で、カーソルが頂点を掴んだとみなす範囲の直径(画面上)。これは下限で、実際の範囲は画面に見えている三角形の大きさに応じて広がる(いちばん短い辺の35%)。候補はカーソルの下の三角形の3頂点だけなので、広げても隣の頂点は拾わない。" value="For three points: how close the cursor must be to a vertex, as a diameter on screen. This is the minimum; the actual range also grows with the size of the triangle on screen (35% of its shortest edge). Only the three vertices of the triangle under the cursor are candidates, so a larger value does not catch neighbouring ones." />
+    <replace target="使っている基準面を緑で光らせておく(選んでいる間の色は黄)。" value="Keep the surface in use lit in green (yellow is used while picking)." />
+    <replace target="使っている面の軸を描く(X=赤、Y=緑、Z=青)。パネルの Z は法線(浮き・沈み)、Y は面の上、X は面の横に効く。" value="Show the axes of the current surface: X = red, Y = green, Z = blue. In the panel, Z moves along the normal (in and out), Y up along the surface, and X sideways." />
+    <replace target="面のハイライトが出ないときに入れる。3D で重ねる代わりに、画面の上に三角形を塗る。" value="Turn this on if the surface highlight does not appear. The triangle is then painted on the screen instead of in 3D." />
+    <replace target="操作パネルの左上の位置。-1,-1 なら、次に開いたときに画面の右下へ置く。" value="Top-left corner of the panel. -1,-1 places it at the bottom right the next time it opens." />
+    <replace target="調査用。頂点の計算結果を SkinnedMeshRenderer.BakeMesh と比べ、差を詳しいログに出す。毎フレーム焼くので重い。" value="For troubleshooting. Compares the calculated vertices with SkinnedMeshRenderer.BakeMesh and writes the difference to the detailed log. Heavy, because the mesh is baked every frame." />
+    <replace target="調査用。その部位の描画部品の名前・種類・頂点数・読み取りの可否・ブレンドシェイプの数を、1回だけログに出す。出すと自動で切れる。" value="For troubleshooting. Logs the name, type, vertex count, readability and blend shape count of the renderers in that part once, then turns off by itself." />
+    <replace target="調査用。0 より大きくすると、追従の様子をこの間隔でログに書く。0 なら、書くのは警告だけ。" value="For troubleshooting. Above 0, details of the following are logged at this interval (in Japanese). At 0, only warnings are logged." />
+    <replace target="操作パネルの拡大率。" value="Size of the panel." />
+
+    <!-- ログの警告 -->
+    <replace target="着衣用" value="dressed" />
+    <replace target="半脱用" value="half-off" />
+    <replace target="アクセの追従で例外: " value="Error while following: " />
+    <replace target="面の選択で例外: " value="Error while picking a surface: " />
+    <replace target="アクセのコピーで例外: " value="Error while copying an accessory: " />
+    <replace target="キャラに BachiBittan のデータ置き場が無い" value="The character has no BachiBittan data component" />
+    <replace target="解除できなかった。キャラに BachiBittan のデータ置き場が無い" value="Could not clear the slot: the character has no BachiBittan data component" />
+    <replace target="面を記録できなかった。キャラに BachiBittan のデータ置き場が無い" value="Could not store the surface: the character has no BachiBittan data component" />
+    <replace target="座標を写せなかった。キャラに BachiBittan のデータ置き場が無い" value="Could not copy the values: the character has no BachiBittan data component" />
+    <replace target="3頂点が一直線に潰れていて、面の向きが決まらない" value="The three vertices are in a line, so the surface has no direction" />
+    <replace target="面の「上」が記録されていない({0})。面には付けず、バニラの位置に置く。キャラメイクで開いて保存し直すこと" value="The &quot;up&quot; direction of the surface is not recorded ({0}). The accessory stays at its vanilla position. Open the card in the character maker and save it again" />
+    <replace target="面の「上」が決められない。面を選び直すこと" value="Could not decide the &quot;up&quot; direction of the surface. Pick the surface again" />
+    <replace target="基準面が見つからない。服や髪型を替えたなら、面を選び直すこと: {0}" value="Surface not found. If you changed the clothes or hairstyle, pick the surface again: {0}" />
+    <replace target="{0} が無い" value="{0} does not exist" />
+    <replace target="{0} に「{1}」が無い" value="{0} has no &quot;{1}&quot;" />
+    <replace target="「{0}」の頂点数が違う(記録 {1} / いま {2})" value="&quot;{0}&quot; has a different vertex count (recorded {1}, now {2})" />
+    <replace target="「{0}」に頂点 {1} が無い(全{2}頂点)" value="&quot;{0}&quot; has no vertex {1} ({2} vertices in total)" />
+    <replace target="「{0}」にメッシュが無い" value="&quot;{0}&quot; has no mesh" />
+    <replace target="「{0}」は読み取り禁止" value="&quot;{0}&quot; is not readable" />
+    <replace target="面を選べるのはキャラメイクの中だけ" value="Surfaces can be picked only in the character maker" />
+    <replace target="21枠以降(MoreAccessories)には対応していない" value="Slots 21 and up (MoreAccessories) are not supported" />
+    <replace target="3点がほぼ一直線に並んでいて、面の向きが決まらない(最小の角 {0:F1}度)。選び直すこと" value="The three points are almost in a line (smallest angle {0:F1} degrees), so the surface has no clear direction. Pick them again" />
+    <replace target="面を光らせるシェーダが見つからない。Config の「ハイライトを画面に描く」を入れると、別の方法で描く" value="No shader found for the surface highlight. Turn on &quot;Draw highlight on screen&quot; in the settings to draw it another way" />
+    <replace target="カメラの操作を止められない。面を選んでいる間もカメラが動く" value="Could not lock the camera. It will move while you pick a surface" />
+    <replace target="このカードの設定は、新しい版の BachiBittan で保存されている。この版では読まず、壊さないように上書きもしない" value="The settings in this card were saved by a newer version of BachiBittan. This version neither reads nor overwrites them" />
+    <replace target="このカードには新しい版の設定が入っているので、BachiBittan の設定は保存しなかった" value="This card holds settings from a newer version, so the BachiBittan settings were not saved" />
+    <replace target="枠 {0}({1})の座標が読めない。初期値として扱う" value="Could not read the values of slot {0} ({1}). Using the defaults" />
+    <replace target="枠 {0}({1})の面はカードに保存できない(メッシュの名前に使えない文字がある)。ゲームを終えるまでは追従する" value="The surface of slot {0} ({1}) cannot be saved to the card (unusable characters in the mesh name). It is followed until you quit the game" />
+    <replace target="カードへの保存が使えない(ExtensibleSaveFormat の版違いの可能性)。面への追従は動く: " value="Saving to cards is unavailable (possibly an incompatible ExtensibleSaveFormat version). Following still works: " />
+    <replace target="カードの設定を読めなかった: " value="Could not read the settings from the card: " />
+    <replace target="カードへ設定を書けなかった: " value="Could not write the settings to the card: " />
+    <replace target="ゲージの絵を読めなかった: " value="Could not load the gauge image: " />
+    <replace target="「Mods」タブにボタンを足せなかった: " value="Could not add the button to the Mods tab: " />
+    <replace target="バニラのコピーが例外で終わったので、BachiBittan の座標は写さない: " value="The vanilla copy failed, so the BachiBittan values were not copied: " />
+    <replace target="コピー画面の左右反転の指定を読めなかったので、座標は写さない" value="Could not read the left/right flip option of the copy screen, so the values were not copied" />
+    <replace target="コピーへの対応を組み込めなかった。アクセをコピーしても座標は写らない: " value="Could not hook the accessory copy. The values will not be carried over when you copy an accessory: " />
+    <replace target="操作パネルの後ろのボタンが反応することがある(当たり判定を止められなかった): " value="Buttons behind the panel may react to clicks (could not block them): " />
+
+  </localize>
+
+</HS2_BachiBittan>

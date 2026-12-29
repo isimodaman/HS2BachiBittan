@@ -1,0 +1,74 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net46</TargetFramework>
+    <LangVersion>7.3</LangVersion>
+    <AssemblyName>HS2_BachiBittan</AssemblyName>
+    <RootNamespace>HS2_BachiBittan</RootNamespace>
+    <Product>HS2 BachiBittan</Product>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+
+    <!--
+      ソースは UTF-8(BOM なし)。日本語が化けないようコンパイラにコードページを明示する
+      (CLAUDE.md §14 A2 / §7。HS2CharaParamEditor と同じ)。
+    -->
+    <CodePage>65001</CodePage>
+
+    <!--
+      デバッグシンボルを出力しない。既定の Debug ビルドは PE の debug directory へ
+      .pdb の絶対パスを書き込むため、ビルドした環境のフォルダ構成が露出する。
+      ローカルでデバッグしたい場合はこの2行を外す。
+    -->
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="lib\**" />
+    <EmbeddedResource Remove="lib\**" />
+    <None Remove="lib\**" />
+  </ItemGroup>
+
+  <!-- 操作パネルの絵。DLL に埋め込む(配布物を1つにするため) -->
+  <ItemGroup>
+    <EmbeddedResource Include="Assets\*.png" LogicalName="HS2_BachiBittan.Assets.%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <!-- 画面の文字の訳。**DLL の隣に置いて使う**(欠けると表示は日本語になる) -->
+  <ItemGroup>
+    <None Update="HS2_BachiBittan.xml" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!--
+    ゲーム・BepInEx・HS2API は NuGet(IllusionLibs)から取る(HS2ツール開発規則 §6)。
+    どれも参照用で、ビルド結果には含めない。
+  -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <PackageReference Include="IllusionLibs.BepInEx" Version="5.0.0" IncludeAssets="compile" PrivateAssets="all" />
+    <PackageReference Include="IllusionLibs.BepInEx.Harmony" Version="2.2.0.1" IncludeAssets="compile" PrivateAssets="all" />
+    <PackageReference Include="IllusionLibs.HoneySelect2.Assembly-CSharp" Version="2020.5.29.5" IncludeAssets="compile" PrivateAssets="all" />
+    <PackageReference Include="IllusionLibs.HoneySelect2.Assembly-CSharp-firstpass" Version="2020.5.29.5" IncludeAssets="compile" PrivateAssets="all" />
+    <PackageReference Include="IllusionLibs.HoneySelect2.IL" Version="2020.5.29.5" IncludeAssets="compile" PrivateAssets="all" />
+    <PackageReference Include="IllusionLibs.HoneySelect2.UnityEngine.CoreModule" Version="2018.4.11.4" IncludeAssets="compile" PrivateAssets="all" />
+    <!-- GUIStyle / GUI.DrawTexture(基準面のハイライト。仕様書 3.2) -->
+    <PackageReference Include="IllusionLibs.HoneySelect2.UnityEngine.IMGUIModule" Version="2018.4.11.4" IncludeAssets="compile" PrivateAssets="all" />
+    <PackageReference Include="IllusionModdingAPI.HS2API" Version="1.12.2" IncludeAssets="compile" PrivateAssets="all" />
+  </ItemGroup>
+
+  <!--
+    任意の自動配置。HS2GameDir にゲームのルートを指定すると、
+    ビルド成果物が BepInEx\plugins\HS2_BachiBittan\ へコピーされる。未指定なら何もしない。
+
+      dotnet build -p:HS2GameDir="D:\Games\HoneySelect2"
+  -->
+  <Target Name="DeployToGame" AfterTargets="PostBuildEvent"
+          Condition="'$(HS2GameDir)' != '' AND Exists('$(HS2GameDir)')">
+    <MakeDir Directories="$(HS2GameDir)\BepInEx\plugins\HS2_BachiBittan\" />
+    <Copy SourceFiles="$(TargetPath);$(TargetDir)$(TargetName).xml"
+          DestinationFolder="$(HS2GameDir)\BepInEx\plugins\HS2_BachiBittan\" />
+    <Message Importance="high" Text="Deployed to $(HS2GameDir)\BepInEx\plugins\HS2_BachiBittan\" />
+  </Target>
+
+</Project>
